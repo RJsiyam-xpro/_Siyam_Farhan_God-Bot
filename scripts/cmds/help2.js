@@ -4,7 +4,7 @@ module.exports = {
   config: {
     name: "help2",
     version: "3.0.0",
-    author: "UDAY HASAN SIYAM",
+    author: "𝆠፝𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
     countDown: 5,
     role: 0,
     shortDescription: {
@@ -29,23 +29,28 @@ module.exports = {
       "https://files.catbox.moe/3hhite.jpg"
     ];
 
+    // 🔁 IMAGE ROTATION SYSTEM
+    global.help2Index = global.help2Index || 0;
+    const currentIndex = global.help2Index;
+    global.help2Index = (global.help2Index + 1) % mediaLinks.length;
+
     const { commands, aliases } = global.GoatBot;
 
     // 🔥 MAIN MENU
     if (!args[0]) {
       let msg = `
-🔥✦━━━═══╗
+✡️┏━★━━━━━━━━★━┓✡️
 
 👑 ╭─❖ GROUP ❖─╮
    ╰➤ 『${groupName}』
 
-⚙️ ╭─❖ SYSTEM PREFIX ❖─╮
+⚙️ ╭─❖ PREFIX ❖─╮
    ╰➤ 『${prefix}』
 
-💬 ╭─❖ HELP COMMAND ❖─╮
+🔮 ╭─❖ COMMAND ❖─╮
    ╰➤ 『${prefix}help2』
 
-╚═══━━━✦🔥
+✡️┗━★━━━━━━━━★━┛✡️
 `;
 
       const categories = {};
@@ -64,7 +69,7 @@ module.exports = {
 ╭━━━❖ 『 ${cat} 』 ❖━━━╮
 `;
         for (const name of categories[cat].sort()) {
-          msg += `┃ ⚡ ${name}\n`;
+          msg += `┃ ✡️ ${name}\n`;
         }
         msg += `╰━━━━━━━━━━━━━━━╯\n`;
       }
@@ -72,7 +77,7 @@ module.exports = {
       const total = Object.values(categories).reduce((a, b) => a + b.length, 0);
 
       msg += `
-🔥✦━━━═══╗
+✡️┏━★━━━━━━━━★━┓✡️
 
 📊 ╭─❖ TOTAL COMMAND ❖─╮
    ╰➤ 『${total}』
@@ -81,16 +86,16 @@ module.exports = {
    ╰➤ 『${prefix}help2 <command>』
 
 🌐 ╭─❖ FACEBOOK ❖─╮
-   ╰➤ 『MR.FARHAN.420』
+   ╰➤ 『https://www.facebook.com/share/18K1jti9xb/』
 
 👑 ╭─❖ OWNER ❖─╮
-   ╰➤ 『UDAY HASAN SIYAM』
+   ╰➤『𝆠፝𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍』
 
-╚═══━━━✦🔥
+┗━★━━━━━━━━★━┛
 `;
 
       try {
-        const randomLink = mediaLinks[Math.floor(Math.random() * mediaLinks.length)];
+        const randomLink = mediaLinks[currentIndex];
         const stream = await axios.get(randomLink, { responseType: "stream" }).then(res => res.data);
 
         return message.reply({
@@ -123,7 +128,7 @@ module.exports = {
       .replace(/{n}/g, cfg.name);
 
     const info = `
-🔥✦━━━═══╗
+✡️┏━★━━━━━━━━★━┓✡️
 
 👑 ╭─❖ COMMAND ❖─╮
    ╰➤ 『${cfg.name}』
@@ -146,7 +151,7 @@ module.exports = {
 👑 ╭─❖ AUTHOR ❖─╮
    ╰➤ 『${cfg.author}』
 
-╚═══━━━✦🔥
+┗━★━━━━━━━━★━┛
 `;
 
     return message.reply(info);
